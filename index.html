@@ -74,6 +74,33 @@
 .flow-fallback-monitor{display:grid;gap:3px;text-align:center;padding:11px;border:1px dashed var(--accent2);border-radius:12px;background:rgba(55,214,192,.06);font-size:11px;color:var(--muted)}
 .flow-fallback-monitor strong{color:var(--text)}
 
+
+/* Platform-specific learning roadmaps */
+.roadmap-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.6fr);gap:16px;padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(120deg,rgba(139,124,255,.12),rgba(55,214,192,.06)),var(--panel);margin-bottom:14px}
+.roadmap-hero h4{margin:0 0 6px;font-size:16px}.roadmap-hero p{margin:0;color:var(--muted);font-size:12px}
+.roadmap-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.roadmap-stat{padding:10px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)}
+.roadmap-stat strong{display:block;font-size:19px;line-height:1.2;color:var(--accent2)}.roadmap-stat span{font-size:10px;color:var(--muted)}
+.roadmap-progress{margin:13px 0 17px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.roadmap-progress-head{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);margin-bottom:7px}
+.roadmap-progress-track{height:8px;background:var(--panel3);border-radius:99px;overflow:hidden}.roadmap-progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s;border-radius:99px}
+.roadmap-stage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.roadmap-stage{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:15px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.roadmap-stage:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--accent),var(--accent2))}
+.roadmap-stage-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.roadmap-stage h4{margin:2px 0 0;font-size:14px}.roadmap-week{font:800 10px var(--mono);color:var(--accent2);text-transform:uppercase;letter-spacing:.06em}
+.roadmap-level{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:4px 7px;white-space:nowrap}
+.roadmap-stage p{font-size:11px;color:var(--muted);margin:7px 0}.roadmap-stage ul{padding-left:16px;margin:6px 0 10px;color:var(--muted);font-size:11px}.roadmap-stage li{margin:4px 0}
+.roadmap-deliverable{padding:8px 10px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);font-size:10px;color:var(--muted);margin:9px 0}
+.roadmap-deliverable strong{color:var(--text)}
+.roadmap-stage .checkrow{padding-top:9px;border-top:1px dashed var(--line);font-size:10px}
+.roadmap-resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.roadmap-resource{border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:12px}
+.roadmap-resource strong{display:block;font-size:11px;margin-bottom:3px}.roadmap-resource p{margin:0 0 6px;font-size:10px;color:var(--muted)}.roadmap-resource a{font-size:10px;font-weight:750}
+.roadmap-note{font-size:11px;color:var(--muted);margin-top:12px}
+@media(max-width:900px){.roadmap-hero{grid-template-columns:1fr}.roadmap-stage-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.roadmap-resources{grid-template-columns:1fr}.roadmap-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -219,11 +246,13 @@ flowchart TB
       <div class="tabbar" role="tablist" aria-label="Learning sections">
         <button class="tab-btn active" data-tab="overview">01 · Overview</button>
         <button class="tab-btn" data-tab="features">02 · Features</button>
-        <button class="tab-btn" data-tab="architecture">03 · Architecture</button>
-        <button class="tab-btn" data-tab="environment">04 · Environment setup</button>
-        <button class="tab-btn" data-tab="ai">05 · AI adoption</button>
-        <button class="tab-btn" data-tab="labs">06 · Hands-on labs</button>
-        <button class="tab-btn" data-tab="jobs">07 · Jobs & salary</button><button class="tab-btn" data-tab="interview">08 · Interview + quiz</button>
+        <button class="tab-btn" data-tab="roadmap">03 · Learning roadmap</button>
+        <button class="tab-btn" data-tab="architecture">04 · Architecture</button>
+        <button class="tab-btn" data-tab="environment">05 · Environment setup</button>
+        <button class="tab-btn" data-tab="ai">06 · AI adoption</button>
+        <button class="tab-btn" data-tab="labs">07 · Hands-on labs</button>
+        <button class="tab-btn" data-tab="jobs">08 · Jobs & salary</button>
+        <button class="tab-btn" data-tab="interview">09 · Interview + quiz</button>
       </div>
 
       <!-- DATADOG -->
@@ -241,6 +270,61 @@ flowchart TB
         </div>
         <div class="content-card" style="margin-top:13px"><h3>Learning outcomes</h3><div class="grid three"><div><div class="role-type">Understand</div><p>Telemetry signals, service maps, traces, monitors and SLOs.</p></div><div><div class="role-type">Implement</div><p>Instrument a Python service and a data pipeline with OpenTelemetry.</p></div><div><div class="role-type">Apply to AI</div><p>Trace LLM calls, retrieval, agent steps, token use and errors.</p></div></div><label class="checkrow" style="margin-top:15px"><input type="checkbox" class="learn-check" data-key="dd-overview"> Mark overview complete</label></div>
       </section>
+      <section class="panel roadmap-root" data-roadmap-root="datadog" data-platform-panel="datadog" data-panel="roadmap">
+      <div class="section-head"><div><div class="eyebrow">Guided learning curve · Datadog</div><h3>Datadog learning roadmap</h3><p>A sequenced path from foundations to production-level platform work. Follow the stages in order; use the resource links as the primary syllabus.</p></div><span class="pill live">Beginner → production-ready</span></div>
+      <div class="roadmap-hero">
+        <div><h4>Recommended path: 6 weeks</h4><p>Build from basic operational telemetry to full-stack observability for data pipelines, LLM applications, RAG retrieval and agent/MCP tool execution.</p><div class="tag-row"><span class="tag">Concepts → labs → architecture</span><span class="tag">Portfolio-driven</span><span class="tag">Progress saved in this browser</span></div></div>
+        <div class="roadmap-stats"><div class="roadmap-stat"><strong>6</strong><span>Learning stages</span></div><div class="roadmap-stat"><strong>6</strong><span>Suggested pace</span></div></div>
+      </div>
+      <div class="callout info"><strong>Before you start:</strong> Comfort with Python or another programming language, basic Linux commands, HTTP/REST, JSON and the idea of a cloud-hosted service. You can learn these prerequisites alongside Week 1.</div>
+      <div class="roadmap-progress"><div class="roadmap-progress-head"><strong>Datadog track progress</strong><span class="roadmap-progress-label" data-track-label="datadog">0 of 6 stages complete</span></div><div class="roadmap-progress-track"><div class="roadmap-progress-fill" data-track-fill="datadog"></div></div></div>
+      <div class="roadmap-stage-grid"><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 1 · Foundations</div><h4>Observability fundamentals</h4></div><span class="roadmap-level">Beginner</span></div>
+      <p>Learn what teams measure and why telemetry needs context.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>Linux process, ports, HTTP request/response and basic networking.</li><li>Logs vs metrics vs traces; dimensions, tags, cardinality and service maps.</li><li>Golden signals: latency, traffic, errors and saturation; service health and SLO vocabulary.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Create a small Python HTTP service.</li><li>Emit structured JSON logs and a few application metrics.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> Explain the three telemetry signals and choose a useful signal for a given incident.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="datadog-roadmap-1" data-roadmap-track="datadog"> Mark this stage complete</label>
+    </article><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 2 · Platform setup</div><h4>Datadog account, Agent and integrations</h4></div><span class="roadmap-level">Beginner</span></div>
+      <p>Connect a sandbox workload and explore the core Datadog experience.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>Datadog site / organization, API keys vs application keys and least privilege.</li><li>Agent, integrations, host tags, dashboards, monitors and notebooks.</li><li>Docker basics and the difference between host, container and service telemetry.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Create a sandbox account and install the Agent on a local host or Docker.</li><li>Connect one integration and build a dashboard with two monitors.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> A working dashboard with host/container signals and an alert that can be tested.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="datadog-roadmap-2" data-roadmap-track="datadog"> Mark this stage complete</label>
+    </article><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 3 · APM</div><h4>Application Performance Monitoring</h4></div><span class="roadmap-level">Intermediate</span></div>
+      <p>Trace a request across application code and downstream services.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>Trace, span, parent-child relationships, context propagation and service maps.</li><li>APM libraries, custom spans, span tags, service naming and error tracking.</li><li>Correlate traces with logs and metrics; investigate slow database/API spans.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Instrument the Python service with OpenTelemetry or a Datadog tracer.</li><li>Add a downstream API or database call and inspect the end-to-end trace.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> A distributed trace that identifies the slow dependency and supports a root-cause explanation.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="datadog-roadmap-3" data-roadmap-track="datadog"> Mark this stage complete</label>
+    </article><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 4 · Reliability</div><h4>Monitors, SLOs, logs and cloud-native systems</h4></div><span class="roadmap-level">Intermediate</span></div>
+      <p>Move from charts to operational reliability and incident workflows.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>Log pipelines, parsing, facets, retention and sensitive-field redaction.</li><li>Monitor types, alert routing, SLI/SLO design, error budgets and incident response.</li><li>Kubernetes and cloud integrations; deployment and workload signals.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Create a latency SLO and an error-rate monitor.</li><li>Trigger a controlled failure and document an incident runbook.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> An operational dashboard, an SLO and a repeatable incident investigation.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="datadog-roadmap-4" data-roadmap-track="datadog"> Mark this stage complete</label>
+    </article><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 5 · AI observability</div><h4>Observe RAG, LLM and agent workflows</h4></div><span class="roadmap-level">Advanced</span></div>
+      <p>Make model behavior measurable alongside service performance.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>LLM request spans, prompt/response metadata, model latency, token use and cost signals.</li><li>RAG spans: retrieval, reranking, context size, citations and retrieval latency.</li><li>Agent steps and MCP tool spans; task outcomes, errors, safety and evaluation signals.</li><li>Privacy controls: never capture secrets or unnecessary sensitive prompt content.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Instrument a small RAG chatbot with spans for retrieval and model calls.</li><li>Trace one MCP tool invocation and capture status, duration and safe metadata.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> A trace that follows a user request through retrieval, model inference and tool execution.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="datadog-roadmap-5" data-roadmap-track="datadog"> Mark this stage complete</label>
+    </article><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 6 · Capstone</div><h4>Production observability for an AI assistant</h4></div><span class="roadmap-level">Advanced</span></div>
+      <p>Bring infrastructure, data pipelines and AI runtime together.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>Telemetry architecture and sampling strategy.</li><li>Dashboards, monitors, SLOs, alert routing and cost controls.</li><li>AI quality metrics: groundedness, retrieval relevance, tool success and task completion.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Deploy a small RAG + MCP assistant locally or in a cloud sandbox.</li><li>Add OpenTelemetry instrumentation, Datadog dashboards, alerts and a runbook.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> A demo-ready architecture, trace walkthrough, reliability dashboard and short incident report.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="datadog-roadmap-6" data-roadmap-track="datadog"> Mark this stage complete</label>
+    </article></div>
+      <div class="content-card" style="margin-top:15px"><div class="section-head"><div><h3>Curated learning resources</h3><p>Start with official free materials and documentation, then use product docs while completing the stages.</p></div></div><div class="roadmap-resources"><article class="roadmap-resource"><strong>Datadog Learning Center paths</strong><p>Official role-based sequences for core skills, configuration, backend engineering, SRE, APM and agent observability.</p><a href="https://docs.datadoghq.com/getting_started/learning_center/learning_paths/" target="_blank" rel="noopener">Open official learning paths ↗</a></article><article class="roadmap-resource"><strong>Datadog course catalog</strong><p>Free, self-paced courses with hands-on activities covering APM, logs, metrics, Kubernetes and AI observability.</p><a href="https://docs.datadoghq.com/getting_started/learning_center/courses/" target="_blank" rel="noopener">Browse course catalog ↗</a></article><article class="roadmap-resource"><strong>OpenTelemetry Python getting started</strong><p>Learn SDK instrumentation, spans, traces and exporting telemetry from a Python service.</p><a href="https://opentelemetry.io/docs/languages/python/getting-started/" target="_blank" rel="noopener">Open Python guide ↗</a></article><article class="roadmap-resource"><strong>Datadog product documentation</strong><p>Use the product docs while configuring integrations, dashboards, monitors and APM.</p><a href="https://docs.datadoghq.com/" target="_blank" rel="noopener">Open documentation ↗</a></article><article class="roadmap-resource"><strong>AI for All · Udemy instructor profile</strong><p>Complement platform learning with AI, Python, data engineering and applied AI courses available in the instructor catalog.</p><a href="https://www.udemy.com/user/ai-for-all2/?srsltid=AY6E963wx8c_vWRIb-hJxeaWKaR6TDOoVmnFG1qpkg0qn81AdDeD1tLC" target="_blank" rel="noopener">Explore Udemy courses ↗</a></article></div></div>
+      <div class="content-card" style="margin-top:13px"><h3>Capstone: Datadog in an enterprise AI system</h3><p>Build a customer-support RAG agent that reads a small knowledge base, calls one mock business tool through an MCP server, and exports traces to Datadog. Demonstrate a slow retrieval, a failed tool call and an alert/runbook response.</p><label class="checkrow" style="margin-top:12px"><input type="checkbox" class="learn-check" data-key="datadog-roadmap-capstone"> Mark capstone complete</label></div>
+      <div class="roadmap-note">Suggested pace, not a certification requirement. Adjust the duration to your existing experience. Use a sandbox or free learning environment where available; confirm current account eligibility, cloud charges and regional availability before provisioning paid resources.</div>
+    </section>
       <section class="panel" data-platform-panel="datadog" data-panel="features">
         <div class="section-head"><div><h3>Datadog feature map</h3><p>Features that matter when an enterprise adopts data platforms and AI applications.</p></div></div>
         <div class="grid two">
@@ -393,6 +477,68 @@ sequenceDiagram
         <div class="grid two" style="margin-top:13px"><article class="content-card"><h3>What Snowflake does</h3><p>Snowflake provides a cloud data platform for structured, semi-structured and supported unstructured data workloads. It separates storage and compute, supports data engineering and analytics, and provides governance and secure data sharing.</p><div class="tag-row"><span class="tag">Warehouses</span><span class="tag">Snowpark</span><span class="tag">Snowpipe</span><span class="tag">Dynamic Tables</span><span class="tag">Cortex AI</span></div></article><article class="content-card"><h3>Where it fits in enterprise AI</h3><p>Snowflake can hold governed operational and analytical data, prepare features and context, run SQL/Python processing, and support AI search and LLM-powered experiences. It can be one source of grounding data for RAG and agents.</p><div class="callout"><strong>Remember:</strong> Snowflake is primarily a governed data and compute platform—not an observability suite like Datadog.</div></article></div>
         <div class="content-card" style="margin-top:13px"><h3>Learning outcomes</h3><div class="grid three"><div><div class="role-type">Understand</div><p>Storage, compute, RBAC, stages, micro-partitions and data sharing.</p></div><div><div class="role-type">Implement</div><p>Ingest data, build ELT models, orchestrate and tune workloads.</p></div><div><div class="role-type">Apply to AI</div><p>Use Cortex, search, embeddings and governed data for RAG and agents.</p></div></div><label class="checkrow" style="margin-top:15px"><input type="checkbox" class="learn-check" data-key="sf-overview"> Mark overview complete</label></div>
       </section>
+      <section class="panel roadmap-root" data-roadmap-root="snowflake" data-platform-panel="snowflake" data-panel="roadmap">
+      <div class="section-head"><div><div class="eyebrow">Guided learning curve · Snowflake</div><h3>Snowflake learning roadmap</h3><p>A sequenced path from foundations to production-level platform work. Follow the stages in order; use the resource links as the primary syllabus.</p></div><span class="pill live">Beginner → production-ready</span></div>
+      <div class="roadmap-hero">
+        <div><h4>Recommended path: 7 weeks</h4><p>Progress from SQL and warehouse fundamentals to production ELT, data governance, Snowpark development and AI-ready data products.</p><div class="tag-row"><span class="tag">Concepts → labs → architecture</span><span class="tag">Portfolio-driven</span><span class="tag">Progress saved in this browser</span></div></div>
+        <div class="roadmap-stats"><div class="roadmap-stat"><strong>7</strong><span>Learning stages</span></div><div class="roadmap-stat"><strong>7</strong><span>Suggested pace</span></div></div>
+      </div>
+      <div class="callout info"><strong>Before you start:</strong> Basic SQL and relational database concepts. Python is useful by Week 6. Begin with Snowflake University free courses or an eligible trial / sandbox; check current usage limits and credits before running workloads.</div>
+      <div class="roadmap-progress"><div class="roadmap-progress-head"><strong>Snowflake track progress</strong><span class="roadmap-progress-label" data-track-label="snowflake">0 of 7 stages complete</span></div><div class="roadmap-progress-track"><div class="roadmap-progress-fill" data-track-fill="snowflake"></div></div></div>
+      <div class="roadmap-stage-grid"><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 1 · Foundations</div><h4>SQL and Snowflake architecture</h4></div><span class="roadmap-level">Beginner</span></div>
+      <p>Understand how Snowflake separates storage, compute and cloud services.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>SQL SELECT, JOIN, GROUP BY, CTEs, window functions and NULL behavior.</li><li>Account, database, schema, table, role, warehouse and Snowsight concepts.</li><li>Storage vs compute separation, virtual warehouse sizing, auto-suspend and credits.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Complete introductory SQL exercises.</li><li>Create database/schema/table objects and run queries in a learning account.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> Explain Snowflake architecture and demonstrate role-based access to a simple schema.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="snowflake-roadmap-1" data-roadmap-track="snowflake"> Mark this stage complete</label>
+    </article><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 2 · Ingestion</div><h4>Load structured and semi-structured data</h4></div><span class="roadmap-level">Beginner</span></div>
+      <p>Move CSV, JSON and Parquet-style data from files into tables.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>Stages, file formats, COPY INTO and load validation.</li><li>VARIANT, FLATTEN and querying semi-structured JSON.</li><li>Batch loading vs Snowpipe-style continuous ingestion patterns.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Load a sample customer/orders dataset.</li><li>Parse nested JSON and record rejected rows or load errors.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> A repeatable ingestion process with row counts, validation and error handling.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="snowflake-roadmap-2" data-roadmap-track="snowflake"> Mark this stage complete</label>
+    </article><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 3 · Transformations</div><h4>Build incremental data pipelines</h4></div><span class="roadmap-level">Intermediate</span></div>
+      <p>Transform raw data into trusted, reusable business models.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>Views, CTAS, MERGE and incremental transformation patterns.</li><li>Streams and Tasks; Dynamic Tables and freshness targets.</li><li>Data modeling, dimensional models, slowly changing dimensions and dbt fundamentals.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Create raw, staging and curated layers.</li><li>Build an incremental customer/order model and test its business rules.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> A documented ELT flow from raw data to curated business tables.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="snowflake-roadmap-3" data-roadmap-track="snowflake"> Mark this stage complete</label>
+    </article><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 4 · Performance</div><h4>Optimize queries, compute and cost</h4></div><span class="roadmap-level">Intermediate</span></div>
+      <p>Understand the query profile and manage warehouse economics.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>Micro-partitions, pruning, clustering concepts and query profile.</li><li>Warehouse sizing, concurrency, scaling, caching and workload isolation.</li><li>Resource monitors, usage views and cost attribution.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Compare query profiles before and after optimization.</li><li>Set warehouse auto-suspend and a resource monitor in a safe sandbox.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> A short performance and cost report with evidence from query profiles.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="snowflake-roadmap-4" data-roadmap-track="snowflake"> Mark this stage complete</label>
+    </article><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 5 · Security</div><h4>Govern data and control access</h4></div><span class="roadmap-level">Intermediate</span></div>
+      <p>Design enterprise-grade access, masking and sharing patterns.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>RBAC, roles, grants, ownership and least-privilege design.</li><li>Row access policies, masking policies, tags and secure views.</li><li>Data classification, lineage, audit and secure data sharing.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Create reader/analyst/engineer roles with different privileges.</li><li>Demonstrate row filtering and masked columns using sample data.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> A governance design with a permission matrix and test evidence.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="snowflake-roadmap-5" data-roadmap-track="snowflake"> Mark this stage complete</label>
+    </article><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 6 · Developer + AI</div><h4>Snowpark, Cortex and enterprise RAG</h4></div><span class="roadmap-level">Advanced</span></div>
+      <p>Use Snowflake-native developer and AI capabilities where appropriate.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>Snowpark Python DataFrames, UDFs, stored procedures and tasks.</li><li>Cortex LLM functions and Cortex Search for hybrid retrieval over text.</li><li>RAG design: chunking, metadata, access filters, retrieval, citations and evaluation.</li><li>Cortex Agents / agent patterns where enabled in the account and region.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Write a Snowpark Python transformation.</li><li>Create a small policy search/RAG experience using Cortex Search or an equivalent approved retrieval layer.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> A working data-backed AI search demo with source references and access controls.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="snowflake-roadmap-6" data-roadmap-track="snowflake"> Mark this stage complete</label>
+    </article><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 7 · Capstone</div><h4>Enterprise analytics + AI data product</h4></div><span class="roadmap-level">Advanced</span></div>
+      <p>Combine ingestion, transformation, governance, optimization and AI retrieval.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>Environment promotion and deployment discipline.</li><li>Testing, observability, data freshness and operational runbooks.</li><li>Cost, security and AI quality review.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Build an end-to-end customer or finance dataset pipeline.</li><li>Expose a governed business data product to a small RAG assistant or analytics app.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> A repository with SQL/Python code, architecture diagram, data tests, security matrix and AI demo.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="snowflake-roadmap-7" data-roadmap-track="snowflake"> Mark this stage complete</label>
+    </article></div>
+      <div class="content-card" style="margin-top:15px"><div class="section-head"><div><h3>Curated learning resources</h3><p>Start with official free materials and documentation, then use product docs while completing the stages.</p></div></div><div class="roadmap-resources"><article class="roadmap-resource"><strong>Snowflake University · Level Up</strong><p>Free introductory concepts, architecture, data loading, resource monitors and account fundamentals.</p><a href="https://learn.snowflake.com/en/pages/level-up-track/" target="_blank" rel="noopener">Start Level Up track ↗</a></article><article class="roadmap-resource"><strong>Snowflake Hands-On Essentials</strong><p>Free hands-on workshops and badges for warehousing, data lakes, data engineering and data science.</p><a href="https://learn.snowflake.com/en/pages/hands-on-essentials-track/" target="_blank" rel="noopener">Start hands-on track ↗</a></article><article class="roadmap-resource"><strong>Snowflake University home</strong><p>Find curated learning tracks and SnowPro certification preparation.</p><a href="https://learn.snowflake.com/en/" target="_blank" rel="noopener">Explore Snowflake learning ↗</a></article><article class="roadmap-resource"><strong>Snowpark Python developer guide</strong><p>Learn DataFrames, Python worksheets, UDFs, stored procedures and pipeline development.</p><a href="https://docs.snowflake.com/en/developer-guide/snowpark/python" target="_blank" rel="noopener">Open Snowpark Python docs ↗</a></article><article class="roadmap-resource"><strong>Cortex Search documentation</strong><p>Official guide to hybrid search and enterprise RAG patterns using Snowflake data.</p><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview" target="_blank" rel="noopener">Explore Cortex Search ↗</a></article><article class="roadmap-resource"><strong>AI for All · Udemy instructor profile</strong><p>Supplement the platform track with Python, AI/ML, LLM, RAG and agent learning content.</p><a href="https://www.udemy.com/user/ai-for-all2/?srsltid=AY6E963wx8c_vWRIb-hJxeaWKaR6TDOoVmnFG1qpkg0qn81AdDeD1tLC" target="_blank" rel="noopener">Explore Udemy courses ↗</a></article></div></div>
+      <div class="content-card" style="margin-top:13px"><h3>Capstone: Snowflake in an enterprise AI system</h3><p>Create a governed analytics data product from source files or application extracts. Transform it incrementally, add role-based access and data quality checks, then use Cortex Search or an approved RAG service to answer questions with source references.</p><label class="checkrow" style="margin-top:12px"><input type="checkbox" class="learn-check" data-key="snowflake-roadmap-capstone"> Mark capstone complete</label></div>
+      <div class="roadmap-note">Suggested pace, not a certification requirement. Adjust the duration to your existing experience. Use a sandbox or free learning environment where available; confirm current account eligibility, cloud charges and regional availability before provisioning paid resources.</div>
+    </section>
       <section class="panel" data-platform-panel="snowflake" data-panel="features">
         <div class="section-head"><div><h3>Snowflake feature map</h3><p>Features to understand for enterprise data engineering and AI adoption.</p></div></div>
         <div class="grid two">
@@ -520,6 +666,75 @@ flowchart TB
         <div class="grid two" style="margin-top:13px"><article class="content-card"><h3>What Databricks does</h3><p>Databricks provides a lakehouse platform for data engineering, analytics, machine learning and generative AI. Teams can use Spark, Delta Lake, Unity Catalog, SQL, MLflow and Mosaic AI capabilities in an integrated environment.</p><div class="tag-row"><span class="tag">Apache Spark</span><span class="tag">Delta Lake</span><span class="tag">Unity Catalog</span><span class="tag">MLflow</span><span class="tag">Mosaic AI</span></div></article><article class="content-card"><h3>Where it fits in enterprise AI</h3><p>Databricks can ingest and transform enterprise data, govern tables and features, train or serve models, evaluate LLM applications and build retrieval and agent workflows.</p><div class="callout"><strong>Remember:</strong> Databricks is a unified data and AI engineering platform. It overlaps with Snowflake in analytics and data management, but has a strong Spark and ML engineering heritage.</div></article></div>
         <div class="content-card" style="margin-top:13px"><h3>Learning outcomes</h3><div class="grid three"><div><div class="role-type">Understand</div><p>Lakehouse, Delta tables, clusters, jobs, catalogs and workspaces.</p></div><div><div class="role-type">Implement</div><p>Build batch/streaming pipelines, notebooks, workflows and governed data products.</p></div><div><div class="role-type">Apply to AI</div><p>Track experiments, serve models, build RAG and evaluate agent applications.</p></div></div><label class="checkrow" style="margin-top:15px"><input type="checkbox" class="learn-check" data-key="db-overview"> Mark overview complete</label></div>
       </section>
+      <section class="panel roadmap-root" data-roadmap-root="databricks" data-platform-panel="databricks" data-panel="roadmap">
+      <div class="section-head"><div><div class="eyebrow">Guided learning curve · Databricks</div><h3>Databricks learning roadmap</h3><p>A sequenced path from foundations to production-level platform work. Follow the stages in order; use the resource links as the primary syllabus.</p></div><span class="pill live">Beginner → production-ready</span></div>
+      <div class="roadmap-hero">
+        <div><h4>Recommended path: 8 weeks</h4><p>Move from lakehouse basics to Delta and Unity Catalog, production data engineering, Spark optimization, ML lifecycle and governed GenAI/agent applications.</p><div class="tag-row"><span class="tag">Concepts → labs → architecture</span><span class="tag">Portfolio-driven</span><span class="tag">Progress saved in this browser</span></div></div>
+        <div class="roadmap-stats"><div class="roadmap-stat"><strong>8</strong><span>Learning stages</span></div><div class="roadmap-stat"><strong>8</strong><span>Suggested pace</span></div></div>
+      </div>
+      <div class="callout info"><strong>Before you start:</strong> Comfort with Python, SQL, relational data, files such as JSON/Parquet and Git. Basic cloud storage knowledge helps. Start with Databricks Fundamentals and a Free Edition or approved workspace; the Microsoft Learn paths are specifically for Azure Databricks.</div>
+      <div class="roadmap-progress"><div class="roadmap-progress-head"><strong>Databricks track progress</strong><span class="roadmap-progress-label" data-track-label="databricks">0 of 8 stages complete</span></div><div class="roadmap-progress-track"><div class="roadmap-progress-fill" data-track-fill="databricks"></div></div></div>
+      <div class="roadmap-stage-grid"><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 1 · Foundations</div><h4>Lakehouse and workspace fundamentals</h4></div><span class="roadmap-level">Beginner</span></div>
+      <p>Understand the Databricks workspace, compute, storage and governance model.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>Python, SQL, JSON, Parquet and Git refresh.</li><li>Workspace, notebooks, compute, catalogs, schemas, tables and storage.</li><li>Lakehouse architecture and the role of open table formats.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Create a Free Edition or approved cloud workspace.</li><li>Explore notebooks, SQL editor, catalog browser and sample data.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> Navigate the workspace and explain the control plane, compute and data organization at a high level.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="databricks-roadmap-1" data-roadmap-track="databricks"> Mark this stage complete</label>
+    </article><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 2 · Delta + governance</div><h4>Delta Lake, medallion and Unity Catalog</h4></div><span class="roadmap-level">Beginner → intermediate</span></div>
+      <p>Build reliable tables and understand governed data access.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>Delta tables, transaction log, schema enforcement/evolution and time travel.</li><li>Bronze / Silver / Gold medallion architecture.</li><li>Unity Catalog objects, grants, lineage, discovery and audit concepts.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Create bronze, silver and gold Delta tables.</li><li>Apply catalog/schema/table permissions to a small dataset.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> A medallion pipeline with table history and a documented access model.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="databricks-roadmap-2" data-roadmap-track="databricks"> Mark this stage complete</label>
+    </article><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 3 · Ingestion</div><h4>Batch, CDC and incremental ingestion</h4></div><span class="roadmap-level">Intermediate</span></div>
+      <p>Ingest files and operational changes reliably.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>Lakeflow Connect concepts, Auto Loader and COPY INTO.</li><li>Change data capture patterns and schema drift handling.</li><li>Structured Streaming basics, checkpoints and idempotency.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Load new files incrementally with Auto Loader or an equivalent supported method.</li><li>Simulate updates and duplicates; validate the resulting table.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> A repeatable ingestion pipeline with checkpoints, schema handling and data-quality checks.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="databricks-roadmap-3" data-roadmap-track="databricks"> Mark this stage complete</label>
+    </article><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 4 · Spark</div><h4>Spark SQL, DataFrames and performance</h4></div><span class="roadmap-level">Intermediate</span></div>
+      <p>Understand distributed execution and troubleshoot expensive transformations.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>Spark driver, executors, partitions, transformations and actions.</li><li>Shuffle, skew, joins, caching, file sizing and query plans.</li><li>Delta optimization and clustering choices based on workload patterns.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Implement transformations in PySpark and Spark SQL.</li><li>Use the Spark UI/query profile to diagnose a slow join or skewed workload.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> A tuned transformation with a before/after explanation of the bottleneck.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="databricks-roadmap-4" data-roadmap-track="databricks"> Mark this stage complete</label>
+    </article><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 5 · Production</div><h4>Lakeflow pipelines, Jobs and deployment</h4></div><span class="roadmap-level">Intermediate → advanced</span></div>
+      <p>Orchestrate production workflows and promote them safely.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>Lakeflow pipelines and Jobs concepts, schedules, dependencies and retries.</li><li>Git integration, testing and Declarative Automation Bundles.</li><li>Secrets, service principals, environment configuration and run monitoring.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Schedule a multi-step pipeline with failure handling.</li><li>Version the project in Git and deploy between development and test environments.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> A deployable pipeline project with tests, schedule and operational runbook.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="databricks-roadmap-5" data-roadmap-track="databricks"> Mark this stage complete</label>
+    </article><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 6 · ML lifecycle</div><h4>MLflow and model operations</h4></div><span class="roadmap-level">Advanced</span></div>
+      <p>Track experiments and understand the path from data to production inference.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>MLflow tracking, experiments, artifacts and model lifecycle.</li><li>Feature preparation, evaluation, registration and model serving concepts.</li><li>Model endpoints, latency, versioning and monitoring signals.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Train a small baseline model and log parameters/metrics.</li><li>Register or package the model and test an inference endpoint where available.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> A reproducible model experiment with evaluation metrics and deployment notes.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="databricks-roadmap-6" data-roadmap-track="databricks"> Mark this stage complete</label>
+    </article><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 7 · Generative AI</div><h4>Mosaic AI, Vector Search, RAG and agents</h4></div><span class="roadmap-level">Advanced</span></div>
+      <p>Build a governed AI application using enterprise data.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>Embeddings, vector search, chunking, retrieval, reranking and citations.</li><li>Mosaic AI application development and agent framework concepts.</li><li>Model serving, evaluation, tracing, guardrails and governed tool access.</li><li>MCP as a protocol for exposing approved tools/resources to an AI application.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Build a RAG assistant over a small governed document corpus.</li><li>Add one controlled tool call and evaluate relevance, groundedness and task success.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> A small RAG/agent demo with retrieval evidence, evaluation results and access controls.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="databricks-roadmap-7" data-roadmap-track="databricks"> Mark this stage complete</label>
+    </article><article class="roadmap-stage">
+      <div class="roadmap-stage-head"><div><div class="roadmap-week">Week 8 · Capstone</div><h4>Production lakehouse + AI workflow</h4></div><span class="roadmap-level">Advanced</span></div>
+      <p>Integrate the data-engineering lifecycle with AI application operations.</p>
+      <strong style="font-size:10px">Learn</strong><ul><li>Architecture decisions, security, quality, CI/CD and cost controls.</li><li>Data freshness, pipeline reliability, model quality and inference performance.</li><li>Monitoring and troubleshooting across data, model and agent stages.</li></ul>
+      <strong style="font-size:10px">Build / practice</strong><ul><li>Build a bronze-to-gold pipeline and publish a governed data product.</li><li>Connect a RAG or agent workflow and instrument jobs, endpoints and tool calls.</li></ul>
+      <div class="roadmap-deliverable"><strong>Exit outcome:</strong> A portfolio-ready end-to-end lakehouse and AI solution with diagrams, code, evaluation and runbook.</div>
+      <label class="checkrow"><input type="checkbox" class="learn-check" data-key="databricks-roadmap-8" data-roadmap-track="databricks"> Mark this stage complete</label>
+    </article></div>
+      <div class="content-card" style="margin-top:15px"><div class="section-head"><div><h3>Curated learning resources</h3><p>Start with official free materials and documentation, then use product docs while completing the stages.</p></div></div><div class="roadmap-resources"><article class="roadmap-resource"><strong>Databricks Training & Certification</strong><p>Official role-based paths for data engineering, AI engineering, ML engineering, architecture and analytics; includes free on-demand fundamentals.</p><a href="https://www.databricks.com/learn/training/home" target="_blank" rel="noopener">Explore official training ↗</a></article><article class="roadmap-resource"><strong>Free Data Engineer training catalog</strong><p>Hands-on introduction to workspace, Unity Catalog, Delta tables, medallion pipelines and Lakeflow Jobs.</p><a href="https://www.databricks.com/training/catalog?costs=free&amp;roles=data-engineer" target="_blank" rel="noopener">Open Data Engineer training ↗</a></article><article class="roadmap-resource"><strong>Microsoft Learn · Prepare and process Azure Databricks data</strong><p>Structured intermediate learning path covering data modeling, ingestion, streaming, transformations and data quality. This path is Azure-specific.</p><a href="https://learn.microsoft.com/en-us/training/paths/data-engineer-azure-databricks/" target="_blank" rel="noopener">Open learning path ↗</a></article><article class="roadmap-resource"><strong>Microsoft Learn · Deploy and maintain pipelines</strong><p>Learn orchestration, Lakeflow Jobs, deployment, monitoring and optimization. This path is Azure-specific.</p><a href="https://learn.microsoft.com/en-us/training/paths/azure-databricks-data-engineer-deploy-maintain-data-pipelines-workloads/" target="_blank" rel="noopener">Open learning path ↗</a></article><article class="roadmap-resource"><strong>Databricks documentation</strong><p>Use the product documentation for platform setup, data engineering, governance and AI workloads.</p><a href="https://docs.databricks.com/" target="_blank" rel="noopener">Open documentation ↗</a></article><article class="roadmap-resource"><strong>AI for All · Udemy instructor profile</strong><p>Supplement Databricks learning with Python, data engineering, AI/ML, LLM, RAG and agent topics.</p><a href="https://www.udemy.com/user/ai-for-all2/?srsltid=AY6E963wx8c_vWRIb-hJxeaWKaR6TDOoVmnFG1qpkg0qn81AdDeD1tLC" target="_blank" rel="noopener">Explore Udemy courses ↗</a></article></div></div>
+      <div class="content-card" style="margin-top:13px"><h3>Capstone: Databricks in an enterprise AI system</h3><p>Build a medallion data pipeline with incremental ingestion, quality checks and Unity Catalog governance. Add a RAG assistant or agent using governed data, evaluate its answers and tool calls, and document deployment and monitoring.</p><label class="checkrow" style="margin-top:12px"><input type="checkbox" class="learn-check" data-key="databricks-roadmap-capstone"> Mark capstone complete</label></div>
+      <div class="roadmap-note">Suggested pace, not a certification requirement. Adjust the duration to your existing experience. Use a sandbox or free learning environment where available; confirm current account eligibility, cloud charges and regional availability before provisioning paid resources.</div>
+    </section>
       <section class="panel" data-platform-panel="databricks" data-panel="features">
         <div class="section-head"><div><h3>Databricks feature map</h3><p>Features for data engineering, AI lifecycle management and enterprise governance.</p></div></div>
         <div class="grid two">
@@ -811,7 +1026,19 @@ function buildInterviewPrep(){
   });
 }
 
-function getProgress(){const all=$$('.learn-check');let done=0;all.forEach(c=>{c.checked=localStorage.getItem('academy:'+c.dataset.key)==='1';if(c.checked)done++});const pct=all.length?Math.round(done/all.length*100):0;$('#progressText').textContent=pct+'%';$('#progressBar').style.width=pct+'%';$('#progressDetail').textContent=done+' of '+all.length+' learning checkpoints complete.'}
+function updateRoadmapProgress(){
+  $$('.roadmap-root').forEach(root=>{
+    const track=root.dataset.roadmapRoot;
+    const checks=$$(`.learn-check[data-roadmap-track=\"${track}\"]`,root);
+    const done=checks.filter(c=>localStorage.getItem('academy:'+c.dataset.key)==='1').length;
+    const total=checks.length;
+    const label=$(`[data-track-label=\"${track}\"]`,root);
+    const fill=$(`[data-track-fill=\"${track}\"]`,root);
+    if(label)label.textContent=`${done} of ${total} checkpoints complete`;
+    if(fill)fill.style.width=(total?done/total*100:0)+'%';
+  });
+}
+function getProgress(){const all=$$('.learn-check');let done=0;all.forEach(c=>{c.checked=localStorage.getItem('academy:'+c.dataset.key)==='1';if(c.checked)done++});const pct=all.length?Math.round(done/all.length*100):0;$('#progressText').textContent=pct+'%';$('#progressBar').style.width=pct+'%';$('#progressDetail').textContent=done+' of '+all.length+' learning checkpoints complete.';updateRoadmapProgress()}
 $$('.learn-check').forEach(c=>c.addEventListener('change',()=>{localStorage.setItem('academy:'+c.dataset.key,c.checked?'1':'0');getProgress()}));
 $('#resetProgress').addEventListener('click',()=>{if(confirm('Reset all learning progress for this portal?')){$$('.learn-check').forEach(c=>localStorage.removeItem('academy:'+c.dataset.key));getProgress();toast('Learning progress reset')}});
 const setTheme=t=>{document.documentElement.dataset.theme=t;localStorage.setItem('academy:theme',t);$('#themeLabel').textContent=t==='dark'?'Light mode':'Dark mode';$('#themeToggle').firstChild.textContent=t==='dark'?'☼ ':'☾ ';$$('.mermaid[data-mermaid-source]').forEach(node=>{node.textContent=node.dataset.mermaidSource;node.dataset.mermaidRendered='';});if(window.mermaid)renderMermaid();};
